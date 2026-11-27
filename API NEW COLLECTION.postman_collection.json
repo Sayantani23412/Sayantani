@@ -1,0 +1,242 @@
+{
+  "info": {
+    "_postman_id": "6bdac1d4-49e0-40c0-bdb9-49c818e8fed6",
+    "name": "API NEW COLLECTION",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59273448",
+    "_collection_link": "https://go.postman.co/collection/59273448-6bdac1d4-49e0-40c0-bdb9-49c818e8fed6?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "SHOPPER PROFILE",
+      "item": [
+        {
+          "name": "REGISTER AS SHOPPER",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"name\",\"Sandhya\");\npm.globals.set(\"title\",\"Dey\");\npm.environment.set(\"class\",\"Application\");\npm.environment.set(\"Baseurl\",\"https://www.shoppersstack.com/shopping\");\npm.collectionVariables.set(\"endpoint\",\"/shoppers\")\nlet num = Math.floor(Math.random() *10000)\nlet randomEmail = \"Sandhya\"+num+\"@gmail.com\"\npm.collectionVariables.set(\"randomEmail\",randomEmail)\nconsole.log(randomEmail)\npm.collectionVariables.set(\"password\",234);\npm.collectionvariable.set(\"randompassword\",randompassword)\n// Removed the line referencing undefined 'url'\n"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let jsonBody = pm.response.json();\r\nlet userId = jsonBody.data.userId\r\nlet role = jsonBody.data.role\r\npm.collectionVariables.set(\"userId\",userId)\r\npm.collectionVariables.set(\"Role\",role)\r\n"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city\": \"Kolkata\",\n  \"country\": \"India\",\n  \"email\": \"{{randomEmail}}\",\n  \"firstName\": \"Sandhya\",\n  \"gender\": \"FEMALE\",\n  \"lastName\": \"Dey\",\n  \"password\": \"234\",\n  \"phone\": 8420872702,\n  \"state\": \"West Bengal\",\n  \"zoneId\": \"ALPHA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseurl}}{{endpoint}}",
+              "host": [
+                "{{baseurl}}{{endpoint}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SHOPPER LOGIN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let jsonBody = pm.response.json();\r\nlet token = jsonBody.data.jwtToken;\r\npm.collectionVariables.set(\"Token\",token)"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"{{randomEmail}}\",\r\n  \"password\": \"234\",\r\n  \"role\": \"ADMIN\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseurl}}/users/login",
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "PRODUCT VIEW ACTION",
+      "item": [
+        {
+          "name": "RETURN DEFAULT PROUCT",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set(\"pendpoint\",\"/products/alpha\")\r\n"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city\": \"Kolkata\",\n  \"country\": \"India\",\n  \"email\": \"{{randomEmail}}\",\n  \"firstName\": \"Sandhya\",\n  \"gender\": \"FEMALE\",\n  \"lastName\": \"Dey\",\n  \"password\": \"234\",\n  \"phone\": 8420872702,\n  \"state\": \"West Bengal\",\n  \"zoneId\": \"ALPHA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseurl}}{{pendpoint}}",
+              "host": [
+                "{{baseurl}}{{pendpoint}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SHOPPERCART",
+      "item": [
+        {
+          "name": "ADD A PRODUCT TO THE CART",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"pendpoint\",\"/shoppers/{{userId}}/carts\")"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"productId\": 1,\r\n  \"quantity\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseurl}}/shoppers/{{userId}}/carts",
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "shoppers",
+                "{{userId}}",
+                "carts"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "name",
+      "value": ""
+    },
+    {
+      "key": "randomEmail",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "Role",
+      "value": ""
+    },
+    {
+      "key": "endpoint",
+      "value": ""
+    },
+    {
+      "key": "baseurl",
+      "value": ""
+    },
+    {
+      "key": "Token",
+      "value": ""
+    },
+    {
+      "key": "pendpoint",
+      "value": ""
+    },
+    {
+      "key": "Aendpoint",
+      "value": ""
+    }
+  ]
+}
